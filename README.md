@@ -1,19 +1,32 @@
+<img src="banner.svg" width="100%" alt="Mindus">
+
 Just doing things out of boredom. Maybe you can use them.
 
 Mostly small tools and mods for games I play.
 
-**osu!**
+## Desktop apps
 
-- [osu-tablet-optimizer](https://github.com/Mindus1/osu-tablet-optimizer): reads your replays and suggests OpenTabletDriver area changes based on where your jumps land. Rust, runs on Windows, Linux and macOS.
+| App | What it does | Runs on |
+| --- | --- | --- |
+| [osu! Tablet Optimizer](https://github.com/Mindus1/osu-tablet-optimizer) | Checks your replays to see where your jumps land, then suggests an OpenTabletDriver area that fits your aim. | Windows, Linux, macOS |
+| [Cartlift](https://github.com/Mindus1/cartlift) | Extracts and converts Nintendo Switch game packages, and makes copies for older firmware. You need your own games and keys. | Windows |
 
-**Lawgivers II** (BepInEx 6 IL2CPP)
+Both are written in Rust. Downloads are on each repo's releases page.
 
-- [lawgivers2-mod-manager](https://github.com/Mindus1/lawgivers2-mod-manager): switch mods on and off from inside the game.
-- [lawgivers2-mod-library](https://github.com/Mindus1/lawgivers2-mod-library): menus, HUD buttons and game events that the other mods share.
-- [lawgivers2-cheat-menu](https://github.com/Mindus1/lawgivers2-cheat-menu): unlimited action points, money and black money.
+## Lawgivers II mods
 
-**Discord**
+Written in C# for BepInEx 6 IL2CPP.
 
-- [spotifyActivityToggle](https://github.com/Mindus1/spotifyActivityToggle): Equicord userplugin with a button to turn your Spotify activity on and off.
+- [Mod Manager](https://github.com/Mindus1/lawgivers2-mod-manager) switches mods on and off from inside the game.
+- [Cheat Menu](https://github.com/Mindus1/lawgivers2-cheat-menu) gives you unlimited action points, money and black money, and lets you edit party relations.
+- [Mod Library](https://github.com/Mindus1/lawgivers2-mod-library) has the menus, HUD buttons and game events that the other mods share.
+- [MCP Server](https://github.com/Mindus1/lawgivers2-mcp-server) lets an AI click through the running game to test your mods.
+
+## Discord plugins
+
+Both are userplugins for [Equicord](https://github.com/Equicord/Equicord).
+
+- [soundboardCombos](https://github.com/Mindus1/soundboardCombos) chains soundboard sounds into a combo that plays from one button.
+- [spotifyActivityToggle](https://github.com/Mindus1/spotifyActivityToggle) adds a button that turns your Spotify activity on and off.
 
 If something doesn't work, open an issue on the repo.
