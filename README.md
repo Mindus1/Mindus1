@@ -9,9 +9,10 @@ Mostly small tools and mods for games I play.
 | App | What it does | Runs on |
 | --- | --- | --- |
 | [osu! Tablet Optimizer](https://github.com/Mindus1/osu-tablet-optimizer) | Checks your replays to see where your jumps land, then suggests an OpenTabletDriver area that fits your aim. | Windows, Linux, macOS |
-| [Cartlift](https://github.com/Mindus1/cartlift) | Extracts and converts Nintendo Switch game packages, and makes copies for older firmware. You need your own games and keys. | Windows |
+| [Cartlift](https://github.com/Mindus1/cartlift) | Extracts and converts Nintendo Switch game packages, and makes copies for older firmware. You need your own games and keys. | Windows, Linux, macOS |
+| [Rusty lyrics](https://github.com/Mindus1/rusty-lyrics) | Shows synced Spotify lyrics on the [WinRust](https://github.com/HuhDept/WinRust) taskbar, with the current line above the next one. | Windows |
 
-Both are written in Rust. Downloads are on each repo's releases page.
+All three are written in Rust, with some Swift in Cartlift's Mac app. Downloads are on each repo's releases page, and the Mac version of Cartlift is also on Homebrew.
 
 ## Lawgivers II mods
 
