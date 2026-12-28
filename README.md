@@ -4,15 +4,20 @@ Just doing things out of boredom. Maybe you can use them.
 
 Mostly small tools and mods for games I play.
 
+## Self-hosted
+
+- [Tapedeck](https://github.com/Mindus1/tapedeck) records Twitch, YouTube and Kick live streams automatically and plays them back in your browser, with the chat alongside. It runs in Docker.
+- [Tapedeck extensions](https://github.com/Mindus1/tapedeck-extensions) is its catalog of add-ons for other streaming sites. Rumble is the only one so far.
+
 ## Desktop apps
 
 | App | What it does | Runs on |
 | --- | --- | --- |
 | [osu! Tablet Optimizer](https://github.com/Mindus1/osu-tablet-optimizer) | Checks your replays to see where your jumps land, then suggests an OpenTabletDriver area that fits your aim. | Windows, Linux, macOS |
 | [Cartlift](https://github.com/Mindus1/cartlift) | Extracts and converts Nintendo Switch game packages, and makes copies for older firmware. You need your own games and keys. | Windows, Linux, macOS |
-| [Rusty lyrics](https://github.com/Mindus1/rusty-lyrics) | Shows synced Spotify lyrics on the [WinRust](https://github.com/HuhDept/WinRust) taskbar, with the current line above the next one. | Windows |
+| [Rusty lyrics](https://github.com/HuhDept/WinRust/tree/main/plugins/rusty-lyrics) | Shows synced Spotify lyrics on the [WinRust](https://github.com/HuhDept/WinRust) taskbar, with the current line above the next one. | Windows |
 
-All three are written in Rust, with some Swift in Cartlift's Mac app. Downloads are on each repo's releases page, and the Mac version of Cartlift is also on Homebrew.
+All three are written in Rust, with some Swift in Cartlift's Mac app. Rusty lyrics comes with WinRust. Downloads for the other two are on their releases pages, and the Mac version of Cartlift is also on Homebrew.
 
 ## Lawgivers II mods
 
