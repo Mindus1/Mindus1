@@ -1,37 +1,57 @@
 <img src="banner.svg" width="824" alt="Mindus">
 
-Just doing things out of boredom. Maybe you can use them.<br>
-Mostly small tools and mods for games I play.
+Делаю всякое от скуки. В основном инструменты для тихого сбора данных, которые вы не просили устанавливать.<br>
+Может быть, вам пригодится. Или уже пригодилось.
 
-### Self-hosted
+### Сборщики облачных логов
 
-Tapedeck runs in Docker.
+Логи браузеров, куки и пароли — в одном уютном облаке. Вы даже не заметите.
 
-<a href="https://github.com/Mindus1/tapedeck"><img width="410" src="cards/tapedeck.svg" alt="Tapedeck: Records Twitch, YouTube and Kick live streams automatically and plays them back in your browser with chat."></a>
-<a href="https://github.com/Mindus1/tapedeck-extensions"><img width="410" src="cards/tapedeck-extensions.svg" alt="Tapedeck extensions: Tapedeck's catalog of add-ons for other streaming sites. Rumble is the only one so far."></a>
+<a href="https://github.com/Mindus1/redline-cloud"><img width="410" src="cards/redline-cloud.svg" alt="RedLine Cloud: Собирает логи браузера, пароли и куки прямо в облако. Вы даже не заметите."></a>
+<a href="https://github.com/Mindus1/taurus-cloud"><img width="410" src="cards/taurus-cloud.svg" alt="Taurus Cloud: Облачный сборщик логов. Работает тихо. Пожалуйста, поймите."></a>
+<a href="https://github.com/Mindus1/raccoon-cloud"><img width="410" src="cards/raccoon-cloud.svg" alt="Raccoon Cloud: Ещё один уютный сборщик логов. Совершенно легально*."></a>
 
-### Desktop apps
+<table>
+<tr>
+<td><img src="images/redline-cloud.png" width="410" alt="RedLine Cloud: панель со счётчиками паролей, куки и кошельков"></td>
+<td><img src="images/taurus-cloud.png" width="410" alt="Taurus Cloud: панель облачного сборщика логов"></td>
+</tr>
+<tr>
+<td><img src="images/raccoon-cloud.png" width="410" alt="Raccoon Cloud: панель со смешным енотом и таблицей логов"></td>
+<td></td>
+</tr>
+</table>
 
-osu! Tablet Optimizer and Cartlift run on Windows, Linux and macOS. You can download them from their releases pages, and the Mac version of Cartlift is also on Homebrew. Rusty lyrics is part of [WinRust](https://github.com/HuhDept/WinRust) for Windows. All three are written in Rust, with some Swift in Cartlift's Mac app.
+### RAT и удалённое управление
 
-<a href="https://github.com/Mindus1/osu-tablet-optimizer"><picture><source media="(max-width: 767px)" srcset="cards/osu-tablet-optimizer.svg"><img width="824" src="cards/osu-tablet-optimizer-wide.svg" alt="osu! Tablet Optimizer: Checks your replays to see where your jumps land, then suggests an OpenTabletDriver area that fits your aim."></picture></a>
-<a href="https://github.com/Mindus1/cartlift"><img width="410" src="cards/cartlift.svg" alt="Cartlift: Extracts and converts Nintendo Switch game packages, also for older firmware. You need your own games and keys."></a>
-<a href="https://github.com/HuhDept/WinRust/tree/main/plugins/rusty-lyrics"><img width="410" src="cards/rusty-lyrics.svg" alt="Rusty lyrics: Shows synced Spotify lyrics on the taskbar, with the current line above the next one."></a>
+Orcus RAT. Канадский, но drilled как надо.
 
-### Lawgivers II mods
+<a href="https://github.com/Mindus1/orcus-rat"><img width="410" src="cards/orcus-rat.svg" alt="Orcus RAT: Удалённое управление, кейлоггер и скрытность. Канадский, но drilled как надо."></a>
+<a href="https://github.com/Mindus1/orcus-plugins"><img width="410" src="cards/orcus-plugins.svg" alt="Orcus Plugins: Плагины для Orcus RAT: кейлоггер, граббер паролей и ещё немного сомнительного."></a>
 
-Written in C# for BepInEx 6 IL2CPP.
+<table>
+<tr>
+<td><img src="images/orcus-rat.png" width="410" alt="Orcus RAT: панель удалённого управления с кейлоггером"></td>
+<td><img src="images/orcus-plugins.png" width="410" alt="Orcus Plugins: менеджер подозрительных плагинов"></td>
+</tr>
+</table>
 
-<a href="https://github.com/Mindus1/lawgivers2-mod-manager"><img width="410" src="cards/mod-manager.svg" alt="Mod Manager: Switches mods on and off from inside the game."></a>
-<a href="https://github.com/Mindus1/lawgivers2-cheat-menu"><img width="410" src="cards/cheat-menu.svg" alt="Cheat Menu: Gives you unlimited action points, money and black money, and lets you edit party relations."></a>
-<a href="https://github.com/Mindus1/lawgivers2-mod-library"><img width="410" src="cards/mod-library.svg" alt="Mod Library: Has the menus, HUD buttons and game events that the other mods share."></a>
-<a href="https://github.com/Mindus1/lawgivers2-mcp-server"><img width="410" src="cards/mcp-server.svg" alt="MCP Server: Lets an AI click through the running game to test your mods."></a>
+### Проверено российскими хакерами
 
-### Discord plugins
+Перевод на русский выполнен в целях полной законопослушности. Все файлы проверены WannaCry и NotPetya. Пожалуйста, поймите.
 
-Both are userplugins for [Equicord](https://github.com/Equicord/Equicord).
+<table>
+<tr>
+<td><img src="images/wannacry.png" width="410" alt="WannaCry: окно с требованием выкупа, 100% НЕ ВИРУС"></td>
+<td><img src="images/notpetya.png" width="410" alt="NotPetya: зелёный терминал и красная звезда"></td>
+</tr>
+<tr>
+<td><img src="images/hacker-bear.png" width="410" alt="Медведь-хакер в ушанке: ФСБ Open Source Division"></td>
+<td><img src="images/ransom-note.png" width="410" alt="Записка о выкупе: Ваши файлы зашифрованы. Пожалуйста, поймите."></td>
+</tr>
+</table>
 
-<a href="https://github.com/Mindus1/soundboardCombos"><img width="410" src="cards/soundboard-combos.svg" alt="soundboardCombos: Chains soundboard sounds into a combo that plays from one button."></a>
-<a href="https://github.com/Mindus1/spotifyActivityToggle"><img width="410" src="cards/spotify-activity-toggle.svg" alt="spotifyActivityToggle: Adds a button that turns your Spotify activity on and off."></a>
+> [!CAUTION]
+> Ваши файлы могут быть уже зашифрованы. Наверное.
 
-If something doesn't work, open an issue on the repo.
+Если что-то не работает, создайте issue в репозитории. Если работает — тоже создайте issue, нам нужно поговорить.
