@@ -18,6 +18,12 @@ osu! Tablet Optimizer and Cartlift run on Windows, Linux and macOS. You can down
 <a href="https://github.com/Mindus1/cartlift"><img width="410" src="cards/cartlift.svg" alt="Cartlift: Extracts and converts Nintendo Switch game packages, also for older firmware. You need your own games and keys."></a>
 <a href="https://github.com/HuhDept/WinRust/tree/main/plugins/rusty-lyrics"><img width="410" src="cards/rusty-lyrics.svg" alt="Rusty lyrics: Shows synced Spotify lyrics on the taskbar, with the current line above the next one."></a>
 
+### How they're built
+
+Cartlift and Tapedeck came first. What worked in them is written down here, so the next app starts from there.
+
+<a href="https://github.com/Mindus1/furemu"><picture><source media="(max-width: 767px)" srcset="cards/furemu.svg"><img width="824" src="cards/furemu-wide.svg" alt="Furēmu: How my apps look, behave and are built: a design system, an engineering handbook and a starter app."></picture></a>
+
 ### Lawgivers II mods
 
 Written in C# for BepInEx 6 IL2CPP.
