@@ -5,7 +5,7 @@ Mostly small tools and mods for games I play.
 
 ### Self-hosted
 
-Tapedeck runs in Docker.
+[Tapedeck](https://mindus1.github.io/tapedeck/) runs in Docker.
 
 <a href="https://github.com/Mindus1/tapedeck"><img width="410" src="cards/tapedeck.svg" alt="Tapedeck: Records Twitch, YouTube and Kick live streams automatically and plays them back in your browser with chat."></a>
 <a href="https://github.com/Mindus1/tapedeck-extensions"><img width="410" src="cards/tapedeck-extensions.svg" alt="Tapedeck extensions: Tapedeck's catalog of add-ons for other streaming sites. Rumble is the only one so far."></a>
