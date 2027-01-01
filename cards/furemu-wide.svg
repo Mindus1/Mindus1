@@ -3,7 +3,7 @@
     path { fill: none; stroke-linecap: round }
     text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #ffffff }
     .name { font-size: 22px; font-weight: 700; letter-spacing: -.01em }
-    .play path { stroke-width: var(--0); animation: play 10.8s 6s ease-in-out infinite }
+    .play path { stroke-width: var(--0); animation: play 10.8s 3.3s ease-in-out infinite }
     @keyframes play { 0.00%{stroke-width:var(--0)}2.78%{stroke-width:var(--1)}7.41%{stroke-width:var(--1)}10.19%{stroke-width:var(--2)}14.81%{stroke-width:var(--2)}17.59%{stroke-width:var(--0)}to{stroke-width:var(--0)} }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
   </style>
@@ -138,7 +138,7 @@
     <path style="--0:8.5;--1:8.5;--2:5" d="M595 55h0M605 55h0M615 55h0M625 55h0M655 55h0M665 55h0M675 55h0M685 55h0"/>
   </g>
   <text x="24" y="44" class="name">Furēmu</text>
-  <text x="24" y="69">How my apps look, behave and are built: a design system, an</text>
-  <text x="24" y="87">engineering handbook and a starter app.</text>
+  <text x="24" y="69">How Ferrichrome's apps look, behave and are built: a design</text>
+  <text x="24" y="87">system, an engineering handbook and a starter app.</text>
   </g>
 </svg>
