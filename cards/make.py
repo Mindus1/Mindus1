@@ -1,5 +1,7 @@
 """Draws the banner and the project cards: one dot grid, only the dot size changes, and each project has its color.
 
+The banner has a letter for every color. Each one flips into the drawings of the projects that share its color.
+
 The words on a card come from its alt text in README.md, written as "Name: description".
 
 New project: add its card to README.md and a drawing below, then run `python cards/make.py`.
@@ -9,7 +11,6 @@ Frame 0 is the resting picture. # is a full dot, + a medium one, - a small one a
 import re
 import textwrap
 from collections import defaultdict
-from math import gcd, sin
 from pathlib import Path
 
 ICONS = {
@@ -159,9 +160,33 @@ ICONS = {
         ........... ........... ........... ..........."""),
 }
 
+NAME = "Tovaorin"
+LETTERS = {
+    "T": """
+        ########### ########### ########### ....###.... ....###.... ....###.... ....###.... ....###.... ....###....
+        ....###.... ....###.... ....###.... ....###.... ....###.... ....###.... ....###.... ....###....""",
+    "O": """
+        ..#######.. .#########. ########### ####...#### ###.....### ###.....### ###.....### ###.....### ###.....###
+        ###.....### ###.....### ###.....### ###.....### ####...#### ########### .#########. ..#######..""",
+    "V": """
+        ###.....### ###.....### ###.....### ###.....### ###.....### ###.....### ###.....### ####...#### .###...###.
+        .###...###. .###...###. .####.####. ..###.###.. ..###.###.. ..#######.. ...#####... ....###....""",
+    "A": """
+        ....###.... ...#####... ..#######.. ..###.###.. ..###.###.. .####.####. .###...###. .###...###. .###...###.
+        ####...#### ###.....### ########### ########### ########### ###.....### ###.....### ###.....###""",
+    "R": """
+        #########.. ##########. ########### ###....#### ###.....### ###.....### ###.....### ###....#### ###########
+        ##########. #########.. ###.####... ###..####.. ###..####.. ###...####. ###...####. ###....####""",
+    "I": """
+        .#########. .#########. .#########. ....###.... ....###.... ....###.... ....###.... ....###.... ....###....
+        ....###.... ....###.... ....###.... ....###.... ....###.... .#########. .#########. .#########.""",
+    "N": """
+        ###.....### ####....### ####....### #####...### #####...### ######..### ######..### ###.###.### ###.###.###
+        ###.###.### ###..###### ###..###### ###...##### ###...##### ###....#### ###....#### ###.....###""",
+}
+
 ROOT = Path(__file__).parent.parent
 LEVELS = {"#": .85, "+": .5, "-": .3, ".": .14}  # dot size as a share of the grid step
-FULL = 1.5  # from here on neighboring dots leave no gap
 
 
 def contrast(a, b):
@@ -186,18 +211,14 @@ def frames(name):
     return out
 
 
-def svg(width, height, color, css, body, head=""):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"{head}>
+def svg(width, height, css, body, attrs=""):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"{attrs}>
   <style>
     path {{ fill: none; stroke-linecap: round }}
 {textwrap.indent(textwrap.dedent(css).strip(), "    ")}
     @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important }} }}
   </style>
-  <clipPath id="edge"><rect width="{width}" height="{height}" rx="{height // 12}"/></clipPath>
-  <g clip-path="url(#edge)">
-  <rect class="page" width="{width}" height="{height}" fill="{color}"/>
 {body}
-  </g>
 </svg>
 """
 
@@ -210,29 +231,16 @@ def dots(groups, step, attrs=""):
     return f"  <g {attrs}>\n{lines}\n  </g>"
 
 
-def shade(cols, rows, step, start, end):
-    """A darker tone that begins as small dots at start and is solid from end on."""
-    out = defaultdict(list)
-    for y in range(rows):
-        for x in range(cols):
-            size = (x - start + 2.2 * sin(y / rows * 5 + 1)) / (end - start)
-            if size > .06:
-                out[f"stroke-width:{round(step * FULL * min(size, 1), 1):g}"].append((x, y))
-    return dots(out, step, 'stroke="#000" opacity=".16"')
-
-
 def card(name, title, text, turn, turns):
-    step, rows = 10, 15
+    step, cols, rows, gap = 12, 35, 13, 5  # the gap below matches the space that GitHub leaves between two cards
     color, beat, play, _ = ICONS[name]
     pics = frames(name)
-    span = len(pics[0][0])
-    cols = 41
-    left, top = cols - 2 - span, 2
+    width, height, left, top = cols * step, rows * step, cols - 12, 1
 
     still, moving = defaultdict(list), defaultdict(list)
-    for y in range(11):
-        for x in range(span):
-            sizes = [f"{step * LEVELS[f[y][x]]:g}" for f in pics]
+    for y in range(-1, 12):
+        for x in range(-1, 12):
+            sizes = [f"{step * LEVELS[f[y][x] if 0 <= x < 11 and 0 <= y < 11 else '.']:g}" for f in pics]
             if len(set(sizes)) > 1:
                 moving[";".join(f"--{i}:{s}" for i, s in enumerate(sizes))].append((x + left, y + top))
             else:
@@ -248,73 +256,57 @@ def card(name, title, text, turn, turns):
     assert before == 0 and len(play) * beat < cycle, f"{name}: has to end on frame 0 within {cycle}s"
     stops.append("to{stroke-width:var(--0)}")
 
-    lines = textwrap.wrap(text, 34)
+    wraps = [textwrap.wrap(text, width) for width in range(20, 35)]
+    lines = next(w for w in wraps if len(w) == len(wraps[-1]))  # the narrowest, so that no word is left alone
     assert len(lines) <= 4, f"{name}: description is too long"
     body = "\n".join([
-        shade(cols, rows, step, left - 9, left + 3),
+        f'  <clipPath id="edge"><rect width="{width}" height="{height}" rx="12"/></clipPath>',
+        f'  <g clip-path="url(#edge)"><rect width="{width}" height="{height}" fill="{color}"/>'
+        f'<rect x="{width - height}" width="{height}" height="{height}" opacity=".16"/></g>',
         dots(still, step, f'stroke="{ink(color)}"'), dots(moving, step, f'class="play" stroke="{ink(color)}"'),
-        f'  <text x="24" y="44" class="name">{title}</text>',
-        *(f'  <text x="24" y="{69 + 18 * i}">{line}</text>' for i, line in enumerate(lines))])
-    return svg(cols * step, rows * step, color, f"""
-        text {{ font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: {ink(color)} }}
+        f'  <text x="24" y="42" class="name">{title}</text>',
+        *(f'  <text x="24" y="{69 + 20 * i}">{line}</text>' for i, line in enumerate(lines))])
+    return svg(width, height + gap, f"""
+        text {{ font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: {ink(color)} }}
         .name {{ font-size: 22px; font-weight: 700; letter-spacing: -.01em }}
         .play path {{ stroke-width: var(--0); animation: play {cycle:g}s {1.5 + turn * .9:g}s ease-in-out infinite }}
         @keyframes play {{ {"".join(stops[1:])} }}""", body)
 
 
-def banner(names, wordmark):
-    """A wave of dots in the next project's color crosses the banner, grows together and leaves its drawing behind."""
-    width, height, fine, big = 1280, 416, 16, 32
-    first, beat, cross, grow = 2, 4.4, 1.5, .7  # seconds until the first wave, per project, for the wave to cross, for a dot to grow
-    n = len(names)
-    # jump through the list, so that no color follows itself
-    colors = lambda order: [ICONS[name][0] for name in order]
-    names = next(order for order in ([names[i * hop % n] for i in range(n)] for hop in range(1, n) if gcd(hop, n) == 1)
-                 if all(a != b for a, b in zip(colors(order), colors(order[1:] + order[:1]))))
-    pics, color = [frames(name)[0] for name in names], colors(names)
-    cycle, at = n * beat, lambda seconds: f"{seconds / (n * beat):.3%}"
-    wait = lambda x, y: first + cross * min(max((x / width + .05 * sin(y / 52 + 1) + .03 * sin(x / 70 + y / 31)) / 1.05, 0), 1)
+def banner(names):
+    """A wave crosses the name and turns each letter into a project, the next one brings the letter back."""
+    step, cols, rows = 12, 13, 23
+    first, read, look, cross = 3, 5, 3.5, 1.6  # seconds until the first wave, to read the name, to look at the drawings, for a wave to cross
+    tiles = defaultdict(list)
+    for name in names:
+        tiles[ICONS[name][0]].append(frames(name)[0])
+    assert len(tiles) == len(NAME), f"{NAME} has {len(NAME)} letters, so the projects have to share {len(NAME)} colors, not {len(tiles)}"
+    width, height, rounds = len(NAME) * cols * step, rows * step, max(map(len, tiles.values()))
 
-    wave, show = defaultdict(list), defaultdict(list)
-    for y in range(height // fine):
-        for x in range(width // fine):
-            delay = round(wait(x * fine, y * fine) / .03) * .03  # few steps, so that few paths have to move
-            wave[f"animation-delay:{delay:.2f}s"].append((x, y))
-    left, top = 27, 1
-    for y in range(11):
-        for x in range(11):
-            sizes = ";".join(f"--{i}:{big * LEVELS[p[y][x]]:.3g}" for i, p in enumerate(pics))
-            show[f"{sizes};animation-delay:{wait((x + left) * big, (y + top) * big):.2f}s"].append((x + left, y + top))
+    body = [f'  <clipPath id="edge"><rect width="{width}" height="{height}" rx="18"/></clipPath>', '  <g clip-path="url(#edge)">']
+    for i, (letter, (color, pics)) in enumerate(zip(NAME.upper(), tiles.items())):
+        shapes = [LETTERS[letter].split()] + [pics[r % len(pics)] for r in range(rounds)]
+        flip = defaultdict(list)
+        for y in range(rows):
+            for x in range(cols):
+                sizes = []
+                for shape in shapes:
+                    row, column = y - (rows - len(shape)) // 2, x - 1
+                    sizes.append(step * LEVELS[shape[row][column] if 0 <= row < len(shape) and 0 <= column < 11 else "."])
+                delay = first + cross * (i * cols + x) / (len(NAME) * cols)
+                flip[";".join(f"--{n}:{s:g}" for n, s in enumerate(sizes)) + f";animation-delay:{delay:.2f}s"].append((i * cols + x, y))
+        body += [f'  <rect x="{i * cols * step}" width="{cols * step}" height="{height}" fill="{color}"/>',
+                 dots(flip, step, f'stroke="{ink(color)}"')]
 
-    flood, page, draw, name = "", "", "", ""
-    for i in range(n):
-        j, t = (i + 1) % n, i * beat
-        # every stop names its color, or it would drift towards the next one
-        flood += (f"{at(t)}{{stroke-width:0;stroke:{color[j]};animation-timing-function:ease-in}}"
-                  f"{at(t + grow)}{{stroke-width:{fine * FULL:g};stroke:{color[j]}}}"
-                  f"{at(t + cross + grow + .1)}{{stroke-width:0;stroke:{color[j]}}}")
-        page += f"{at(t + cross + grow + .05)}{{fill:{color[j]}}}"
-        draw += (f"{at(t)}{{stroke-width:var(--{i});stroke:{ink(color[i])};animation-timing-function:ease-in}}"
-                 f"{at(t + grow * .5)}{{stroke-width:0;stroke:{ink(color[i])}}}"
-                 f"{at(t + grow * .5 + .01)}{{stroke-width:0;stroke:{ink(color[j])};animation-timing-function:cubic-bezier(.3,1.6,.5,1)}}"
-                 f"{at(t + grow * 1.2)}{{stroke-width:var(--{j});stroke:{ink(color[j])}}}")
-        name += f"{at(t + grow * .5)}{{fill:{ink(color[i])};animation-timing-function:ease-in-out}}{at(t + grow * .8)}{{fill:{ink(color[j])}}}"
-    letters = [170, 299, 387, 509, 633, 744]  # where each one has its middle
-    letters = "\n        ".join(f"#name :nth-child({i}) {{ animation-delay: {wait(x, height / 2):.2f}s }}" for i, x in enumerate(letters, 1))
-    return svg(width, height, color[0], f"""
-        .page {{ animation: page {cycle:g}s {first}s step-end infinite }}
-        .flood path {{ stroke-width: 0; animation: flood {cycle:g}s step-end infinite }}
-        .show path {{ stroke-width: var(--0); animation: show {cycle:g}s step-end infinite }}
-        #name path {{ fill: {ink(color[0])}; animation: name {cycle:g}s step-end infinite }}
-        {letters}
-        @keyframes page {{ 0%{{fill:{color[0]}}}{page} }}
-        @keyframes flood {{ {flood} }}
-        @keyframes show {{ {draw} }}
-        @keyframes name {{ 0%{{fill:{ink(color[0])}}}{name} }}""", "\n".join([
-        dots(wave, fine, 'class="flood"'), shade(width // fine, height // fine, fine, 38, 58),
-        dots(show, big, f'class="show" stroke="{ink(color[0])}"'),
-        '  <!-- "Mindus" set in Lato Semibold (SIL Open Font License), converted to outlines. make.py carries it over. -->',
-        "  " + wordmark]), ' role="img" aria-label="Mindus"')
+    cycle, stops = rounds * (read + look), ""
+    for r in range(rounds):
+        for start, old, new in ((r * (read + look), 0, r + 1), (r * (read + look) + look, r + 1, 0)):
+            stops += (f"{start / cycle:.2%}{{stroke-width:var(--{old});animation-timing-function:ease-in}}"
+                      f"{(start + .25) / cycle:.2%}{{stroke-width:0;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}}"
+                      f"{(start + .7) / cycle:.2%}{{stroke-width:var(--{new})}}")
+    return svg(width, height, f"""
+        path {{ stroke-width: var(--0); animation: flip {cycle:g}s infinite }}
+        @keyframes flip {{ {stops}to{{stroke-width:var(--0)}} }}""", "\n".join(body + ["  </g>"]), f' role="img" aria-label="{NAME}"')
 
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -323,7 +315,4 @@ names = [name for name, _, _ in cards]
 assert set(ICONS) == set(names), "README.md and ICONS list different projects"
 for turn, (name, title, text) in enumerate(cards):
     (ROOT / f"cards/{name}.svg").write_text(card(name, title, text, turn, len(cards)), encoding="utf-8", newline="\n")
-
-old = (ROOT / "banner.svg").read_text(encoding="utf-8")
-wordmark = re.search(r'<g id="name".*?</g>', old, re.S)[0]
-(ROOT / "banner.svg").write_text(banner(names, wordmark), encoding="utf-8", newline="\n")
+(ROOT / "banner.svg").write_text(banner(names), encoding="utf-8", newline="\n")
